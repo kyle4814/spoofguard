@@ -17,6 +17,7 @@ HONEST BY CONSTRUCTION, same as `scanner.py`:
 from __future__ import annotations
 
 from html import escape
+import re
 from typing import List
 
 from .scanner import EmailSecurityReport, Finding, CRITICAL_CHECKS
@@ -26,9 +27,16 @@ __all__ = ["render_report_md", "render_report_html"]
 _MARK = {"PASS": "✅", "WARN": "⚠️", "FAIL": "❌", "UNKNOWN": "❔"}
 
 
+def _md_text(value: str) -> str:
+    """Render untrusted single-line text without introducing Markdown structure."""
+    line = " ".join(value.splitlines())
+    line = escape(line, quote=False)
+    return re.sub(r"([\\`*_\[\]~|])", r"\\\1", line)
+
+
 def render_report_md(report: EmailSecurityReport) -> str:
     L: List[str] = []
-    L.append(f"# Email Security Report — {report.domain}")
+    L.append(f"# Email Security Report — {_md_text(report.domain)}")
     L.append("")
     L.append(f"**Overall grade: {report.grade}**")
     L.append("")
@@ -39,7 +47,7 @@ def render_report_md(report: EmailSecurityReport) -> str:
     L.append("| Check | Status | Finding |")
     L.append("|---|---|---|")
     for f in report.findings:
-        L.append(f"| **{f.check}** | {_MARK[f.status]} {f.status} | {f.detail} |")
+        L.append(f"| **{_md_text(f.check)}** | {_MARK[f.status]} {f.status} | {_md_text(f.detail)} |")
     L.append("")
     actions = [f for f in report.findings if f.status in ("FAIL", "WARN") and f.fix]
     if report.grade.startswith("UNKNOWN"):
@@ -51,7 +59,7 @@ def render_report_md(report: EmailSecurityReport) -> str:
         crit = [f for f in actions if f.check in CRITICAL_CHECKS]
         rest = [f for f in actions if f.check not in CRITICAL_CHECKS]
         for i, f in enumerate(crit + rest, 1):
-            L.append(f"{i}. **{f.check}** — {f.fix}")
+            L.append(f"{i}. **{_md_text(f.check)}** — {_md_text(f.fix)}")
     else:
         L.append("## No action needed — email security controls are strong. ✅")
     L.append("")
