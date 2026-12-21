@@ -16,6 +16,19 @@
     "tests/test_demonblade_markdown.py"
   ],
   "report": "licensing/aribase/demonblade/spoofguard.log",
-  "ci": "not verified",
-  "reproducibility": "Run command from clean checkout of this branch; compare result and source hashes. Timing/temp paths vary."
+  "ci": {
+    "first_commit": "1613c5f4ac28aca4f5c8d12f215c0b10ea6e1924",
+    "runs": [
+      {
+        "name": "tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kyle4814/spoofguard/actions/runs/50779435810",
+        "event": "pull_request"
+      }
+    ],
+    "scope": "Snapshot of first published code commit; later evidence/test commits require fresh CI."
+  },
+  "reproducibility": "Run command from clean checkout of this branch; compare result and source hashes. Timing/temp paths vary.",
+  "mutation_report": "licensing/aribase/demonblade/spoofguard-mutation.json"
 }

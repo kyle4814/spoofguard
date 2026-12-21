@@ -1,0 +1,36 @@
+{
+  "scope": "Hand-selected single-change mutations, not a full mutation score; temp checkout only",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "tests.test_demonblade_markdown"
+  ],
+  "baseline_exit": 0,
+  "mutations": [
+    {
+      "mutation": "newlines",
+      "path": "spoofguard/report.py",
+      "replace": "line = \" \".join(value.splitlines())",
+      "with": "line = value",
+      "exit_code": 1,
+      "status": "killed"
+    },
+    {
+      "mutation": "html_escape",
+      "path": "spoofguard/report.py",
+      "replace": "line = escape(line, quote=False)",
+      "with": "line = line",
+      "exit_code": 1,
+      "status": "killed"
+    },
+    {
+      "mutation": "markdown_escape",
+      "path": "spoofguard/report.py",
+      "replace": "return re.sub(",
+      "with": "return line # re.sub(",
+      "exit_code": 1,
+      "status": "killed"
+    }
+  ]
+}

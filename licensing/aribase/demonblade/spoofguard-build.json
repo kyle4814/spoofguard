@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repo": "kyle4814/spoofguard",
+  "source_commit": "1613c5f4ac28aca4f5c8d12f215c0b10ea6e1924",
+  "runtime": {
+    "python": "3.12.16",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "environment": {
+    "SOURCE_DATE_EPOCH": "1704067200",
+    "PYTHONHASHSEED": "0",
+    "PIP_NO_INDEX": "1"
+  },
+  "command": "python -m pip wheel --no-deps --no-build-isolation --no-cache-dir -w <output_dir> <clean_source_dir>",
+  "input": "Two fresh directories containing pinned README.md, LICENSE, pyproject.toml, and spoofguard package source (without bytecode caches).",
+  "wheel": "spoofguard-0.1.0-py3-none-any.whl",
+  "size_bytes": 34682,
+  "sha256_build_1": "f21dd803dc132accb7331799ef47a53bd342c5edeed0d6ac4abafe8d200c554e",
+  "sha256_build_2": "f21dd803dc132accb7331799ef47a53bd342c5edeed0d6ac4abafe8d200c554e",
+  "byte_identical": true,
+  "fresh_venv_install": "passed",
+  "installed_import": "passed",
+  "cli_help": "passed",
+  "limitations": [
+    "Pinned environment, not cross-platform reproducibility.",
+    "Setuptools warned existing license table and classifiers are deprecated; leave licence changes for separate review."
+  ]
+}
