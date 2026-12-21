@@ -1,0 +1,17 @@
+usage: spoofguard [-h] [--batch FILE] [--md FILE] [--html FILE] [--json]
+                  [--resolver {cloudflare,google}] [--timeout TIMEOUT]
+                  [domain]
+spoofguard: error: provide a domain, or --batch FILE
+usage: spoofguard [-h] [--batch FILE] [--md FILE] [--html FILE] [--json]
+                  [--resolver {cloudflare,google}] [--timeout TIMEOUT]
+                  [domain]
+spoofguard: error: argument --resolver: invalid choice: 'bogus' (choose from cloudflare, google)
+spoofguard: error: could not read /no/such/file/exists.txt: [Errno 2] No such file or directory: '/no/such/file/exists.txt'
+----------------------------------------------------------------------
+Ran 85 tests in 3.985s
+
+OK
+Wrote HTML report to /tmp/tmpsllxmbko/report.html
+Grade: A — strong
+Wrote Markdown report to /tmp/tmpx5ueodbj/report.md
+Grade: A — strong

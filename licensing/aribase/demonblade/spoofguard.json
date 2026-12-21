@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "repository": "kyle4814/spoofguard",
+  "base_commit": "925fc13b0a3eb8c3e0a51ad585f06819964a2224",
+  "base_branch": "main",
+  "scope": "All fetched Python source/test modules; no packaging build or DNS live scan. MIT declaration is metadata, ownership not attested.",
+  "runtime": "Python 3.12.16",
+  "command": "python -m unittest discover -q",
+  "status": "passed_local",
+  "tests_passed": 85,
+  "baseline_passed": 83,
+  "new_tests": 2,
+  "negative_control": "Original renderer failed malicious Markdown regression (1 of 2 tests)",
+  "changed_files": [
+    "spoofguard/report.py",
+    "tests/test_demonblade_markdown.py"
+  ],
+  "report": "licensing/aribase/demonblade/spoofguard.log",
+  "ci": {
+    "first_commit": "1613c5f4ac28aca4f5c8d12f215c0b10ea6e1924",
+    "runs": [
+      {
+        "name": "tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kyle4814/spoofguard/actions/runs/50779435810",
+        "event": "pull_request"
+      }
+    ],
+    "scope": "Snapshot of first published code commit; later evidence/test commits require fresh CI."
+  },
+  "reproducibility": "Run command from clean checkout of this branch; compare result and source hashes. Timing/temp paths vary.",
+  "mutation_report": "licensing/aribase/demonblade/spoofguard-mutation.json"
+}
